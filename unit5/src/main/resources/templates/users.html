@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        form.inline { display: inline; }
+        input { padding: 6px; margin-right: 6px; }
+        button { padding: 6px 12px; cursor: pointer; }
+        h1, h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<h1>Пользователи</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Email</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td><a th:href="@{/users/{id}(id=${user.id})}" th:text="${user.name}"></a></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <form class="inline" th:action="@{/users/{id}/delete(id=${user.id})}" method="post"
+                  onsubmit="return confirm('Удалить пользователя вместе со всеми его книгами?');">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Добавить пользователя</h2>
+<form th:action="@{/users}" method="post">
+    <input type="text" name="name" placeholder="Имя" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Создать</button>
+</form>
+
+</body>
+</html>

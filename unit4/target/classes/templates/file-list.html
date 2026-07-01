@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Файловый менеджер</title>
+</head>
+<body>
+
+<h2>Файловый менеджер</h2>
+
+<p>
+    <a th:if="${listing.hasParent()}" th:href="@{/files(path=${listing.parentPath})}"> Назад</a>
+    <span th:unless="${listing.hasParent()}"> Назад</span>
+    |
+    <a th:href="@{/files}">Домой</a>
+</p>
+
+<p>Текущий путь: <b th:text="${listing.curPath}">/home/user</b></p>
+
+<p th:if="${listing.hasError()}" style="color:red;">
+    Ошибка: <span th:text="${listing.errorMessage}"></span>
+</p>
+
+<table border="1" cellpadding="5" cellspacing="0" th:unless="${listing.hasError()}">
+    <tr>
+        <th>Тип</th>
+        <th>Имя</th>
+        <th>Размер</th>
+        <th>Дата</th>
+    </tr>
+    <tr th:if="${listing.files.isEmpty()}">
+        <td colspan="4">Каталог пуст</td>
+    </tr>
+    <tr th:each="file : ${listing.files}">
+        <td th:text="${file.directory} ? 'DIR' : 'FILE'"></td>
+        <td>
+            <a th:if="${file.directory}"
+               th:href="@{/files(path=${listing.curPath} + '/' + ${file.name})}"
+               th:text="${file.name}">имя_папки</a>
+            <span th:unless="${file.directory}" th:text="${file.name}">имя_файла</span>
+        </td>
+        <td th:text="${file.sizeDisplay}"></td>
+        <td th:text="${file.dateDisplay}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

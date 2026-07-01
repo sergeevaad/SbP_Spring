@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование пользователя</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        form.inline { display: inline; }
+        input { padding: 6px; margin-right: 6px; }
+        button { padding: 6px 12px; cursor: pointer; }
+        a.back { display: inline-block; margin-bottom: 20px; }
+        h1, h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<a class="back" th:href="@{/users}">&larr; Ко всем пользователям</a>
+
+<h1>Пользователь #<span th:text="${user.id}"></span></h1>
+
+<form th:action="@{/users/{id}(id=${user.id})}" method="post">
+    <p>
+        Имя: <input type="text" name="name" th:value="${user.name}" required>
+    </p>
+    <p>
+        Email: <input type="email" name="email" th:value="${user.email}" required>
+    </p>
+    <button type="submit">Сохранить</button>
+</form>
+
+<h2>Книги пользователя</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Год</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.year}"></td>
+        <td>
+            <form class="inline" th:action="@{/books/{id}/delete(id=${book.id})}" method="post">
+                <input type="hidden" name="userId" th:value="${user.id}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(books)}">
+        <td colspan="5">Книг пока нет</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Добавить книгу</h2>
+<form th:action="@{/users/{id}/books(id=${user.id})}" method="post">
+    <input type="text" name="title" placeholder="Название" required>
+    <input type="text" name="author" placeholder="Автор" required>
+    <input type="number" name="year" placeholder="Год издания" min="0" max="2100">
+    <button type="submit">Добавить</button>
+</form>
+
+</body>
+</html>
