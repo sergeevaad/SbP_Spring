@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Посты</title>
+    <style>
+        body { font-family: sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        input, textarea { padding: 6px; margin-right: 6px; width: calc(100% - 14px); }
+        button { padding: 6px 12px; cursor: pointer; }
+        h1, h2 { color: #333; }
+        fieldset { margin-top: 12px; }
+
+        .layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .posts-column {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .form-column {
+            flex: 0 0 300px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .form-column .box {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 16px 18px;
+        }
+
+        .post {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .post h2 { margin: 0 0 8px; font-size: 18px; }
+        .post h2 a { color: #333; text-decoration: none; }
+        .post h2 a:hover { text-decoration: underline; }
+        .post .content { margin: 0 0 14px; }
+
+        .comments {
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .comments h3 {
+            margin: 0 0 8px;
+            font-size: 13px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .comment { padding: 6px 0; border-bottom: 1px solid #f2f2f2; }
+        .comment:last-child { border-bottom: none; }
+        .comment .author { font-weight: bold; }
+        .no-comments { color: #888; font-size: 14px; }
+
+        @media (max-width: 700px) {
+            .layout { flex-direction: column; }
+            .form-column { position: static; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Посты</h1>
+
+<div class="layout">
+
+    <div class="posts-column">
+        <div class="post" th:each="post : ${posts}">
+            <h2><a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}"></a></h2>
+            <p class="content" th:text="${post.content}"></p>
+
+            <div class="comments">
+                <h3>Комментарии (<span th:text="${#lists.size(post.comments)}"></span>)</h3>
+                <div class="comment" th:each="comment : ${post.comments}">
+                    <span class="author" th:text="${comment.author}"></span>: <span th:text="${comment.text}"></span>
+                </div>
+                <p class="no-comments" th:if="${#lists.isEmpty(post.comments)}">Комментариев пока нет</p>
+            </div>
+        </div>
+
+        <p th:if="${#lists.isEmpty(posts)}">Постов пока нет</p>
+    </div>
+
+    <div class="form-column">
+        <div class="box">
+            <h2>Добавить пост</h2>
+            <form th:action="@{/posts}" method="post">
+                <p><input type="text" name="title" placeholder="Заголовок" required></p>
+                <p><textarea name="content" placeholder="Текст поста" rows="4" required></textarea></p>
+
+                <fieldset>
+                    <legend>Первый комментарий (необязательно)</legend>
+                    <p><input type="text" name="commentAuthor" placeholder="Автор комментария"></p>
+                    <p><textarea name="commentText" placeholder="Текст комментария" rows="2"></textarea></p>
+                </fieldset>
+
+                <button type="submit">Создать</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пост</title>
+    <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+        input, textarea { padding: 6px; margin-right: 6px; }
+        button { padding: 6px 12px; cursor: pointer; }
+        a.back { display: inline-block; margin-bottom: 20px; }
+        h1, h2 { color: #333; }
+        .comment { border: 1px solid #eee; padding: 8px 12px; margin-bottom: 8px; border-radius: 4px; }
+        .comment .author { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<a class="back" th:href="@{/posts}">&larr; Ко всем постам</a>
+
+<h1 th:text="${post.title}"></h1>
+<p th:text="${post.content}"></p>
+
+<h2>Комментарии</h2>
+
+<div th:each="comment : ${post.comments}" class="comment">
+    <div class="author" th:text="${comment.author}"></div>
+    <div th:text="${comment.text}"></div>
+</div>
+
+<p th:if="${#lists.isEmpty(post.comments)}">Комментариев пока нет</p>
+
+<h2>Добавить комментарий</h2>
+<form th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+    <p><input type="text" name="author" placeholder="Ваше имя" required></p>
+    <p><textarea name="text" placeholder="Комментарий" rows="3" cols="40" required></textarea></p>
+    <button type="submit">Отправить</button>
+</form>
+
+</body>
+</html>
