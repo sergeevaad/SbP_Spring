@@ -8,7 +8,10 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-
+/**
+ * Бин с областью видимости prototype.
+ * Каждый запрос на получение этого бина создает новый экземпляр.
+ */
 @Component
 @Scope("prototype")
 public class PrototypeBean {
@@ -17,12 +20,21 @@ public class PrototypeBean {
 
     private String id;
 
+    /**
+     * Метод, вызываемый автоматически после создания бина.
+     * Генерирует случайный UUID в качестве идентификатора и записывает сообщение в лог.
+     */
     @PostConstruct
     public void init(){
         this.id = UUID.randomUUID().toString();
         log.info("Создан новый экземпляр, id = {}",id);
     }
 
+    /**
+     * Возвращает уникальный идентификатор данного экземпляра.
+     *
+     * @return строка с UUID, присвоенная при создании бина
+     */
     public String getId(){
         return id;
     }

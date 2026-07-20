@@ -14,9 +14,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+/**
+ * Сервисный класс для работы с файловой системой.
+ */
 @Service
 public class FileService {
 
+    /**
+     * Получает список файлов и директорий по указанному пути.
+     * Если путь не указан или пуст, используется домашняя директория пользователя.
+     *
+     * @param rawPath путь к директории
+     * @return объект DirList, содержащий информацию о содержимом директории или сообщение об ошибке
+     */
     public DirList getDirList(String rawPath) {
         String targetPath = rawPath;
         if (targetPath == null || targetPath.isBlank()) {

@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Сущность, представляющая пост в блоге.
+ */
 @Entity
 @Table(name = "posts")
 public class Post {

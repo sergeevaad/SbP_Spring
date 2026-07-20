@@ -43,18 +43,35 @@ public class UserController {
         return "redirect:/users/" + user.getId();
     }
 
+
     @GetMapping("/users")
     public String listUsers(Model model) {
         model.addAttribute("users", userRepository.findAllByOrderByNameAsc());
         return "users";
     }
 
+    /**
+     * Удаляет пользователя по его идентификатору.
+     * При удалении пользователя также удаляются все его книги благодаря каскадному удалению.
+     *
+     * @param id идентификатор пользователя для удаления
+     * @return перенаправление на страницу со списком пользователей
+     */
     @PostMapping("/users/{id}/delete")
     public String deleteUser(@PathVariable Long id) {
         userRepository.deleteById(id); // книги удалятся каскадно
         return "redirect:/users";
     }
 
+    /**
+     * Отображает форму редактирования пользователя.
+     * Показывает информацию о пользователе и список его книг.
+     *
+     * @param id идентификатор пользователя
+     * @param model модель Spring для передачи данных в представление
+     * @return имя представления "user-detail" для отображения деталей пользователя
+     * @throws IllegalArgumentException если пользователь с указанным ID не найден
+     */
     @GetMapping("/users/{id}")
     public String editUserForm(@PathVariable Long id, Model model, Authentication authentication) {
         User user = userRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("User not found: " + id));
@@ -68,6 +85,15 @@ public class UserController {
         return "user-detail";
     }
 
+    /**
+     * Обновляет информацию о существующем пользователе.
+     *
+     * @param id идентификатор пользователя для обновления
+     * @param name новое имя пользователя
+     * @param email новый email пользователя
+     * @return перенаправление на страницу деталей обновленного пользователя
+     * @throws IllegalArgumentException если пользователь с указанным ID не найден
+     */
     @PostMapping("/users/{id}")
     public String updateUser(@PathVariable Long id, @RequestParam String name, @RequestParam String email, Authentication authentication) {
         User user = userRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("User not found: " + id));
@@ -77,6 +103,16 @@ public class UserController {
         return "redirect:/users/" + id;
     }
 
+    /**
+     * Добавляет новую книгу пользователю.
+     *
+     * @param id идентификатор пользователя, которому добавляется книга
+     * @param title название книги
+     * @param author автор книги
+     * @param year год издания книги
+     * @return перенаправление на страницу деталей пользователя
+     * @throws IllegalArgumentException если пользователь с указанным ID не найден
+     */
     @PostMapping("/users/{id}/books")
     public String addBook(@PathVariable Long id, @RequestParam String title, @RequestParam String author, @RequestParam Integer year, Authentication authentication) {
         User curUser = currentUser(authentication);
@@ -84,6 +120,13 @@ public class UserController {
         return "redirect:/users/" + id;
     }
 
+    /**
+     * Удаляет книгу по её идентификатору.
+     *
+     * @param bookId идентификатор книги для удаления
+     * @param userId идентификатор пользователя, владельца книги (используется для перенаправления)
+     * @return перенаправление на страницу деталей пользователя
+     */
     @PostMapping("/books/{bookId}/delete")
     public String deleteBook(@PathVariable Long bookId, @RequestParam Long userId) {
         bookRepository.deleteById(bookId);

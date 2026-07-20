@@ -2,6 +2,9 @@ package ru.sber.pract.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Сущность, представляющая комментарий к посту в блоге.
+ */
 @Entity
 @Table(name = "comments")
 public class Comment {

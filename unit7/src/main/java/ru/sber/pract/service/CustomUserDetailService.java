@@ -10,14 +10,30 @@ import ru.sber.pract.repository.UserRepository;
 
 import java.util.List;
 
+/**
+ * Сервис для загрузки пользовательских данных при аутентификации.
+ */
 @Service
 public class CustomUserDetailService implements UserDetailsService {
     private final UserRepository userRepository;
 
+    /**
+     * Конструктор сервиса с внедрением репозитория пользователей.
+     *
+     * @param userRepository репозиторий для поиска пользователей по email
+     */
     public CustomUserDetailService(UserRepository userRepository){
         this.userRepository = userRepository;
     }
 
+    /**
+     * Загружает данные пользователя по его email для аутентификации.
+     * Преобразует сущность User в объект UserDetails Spring Security.
+     *
+     * @param email электронная почта пользователя
+     * @return объект UserDetails с данными для аутентификации
+     * @throws UsernameNotFoundException если пользователь с указанным email не найден
+     */
     @Override
     public UserDetails loadUserByUsername(String email){
         User user = userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден: " + email));

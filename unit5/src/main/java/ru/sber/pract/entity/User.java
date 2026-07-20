@@ -5,7 +5,11 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
+/**
+ * Сущность, представляющая пользователя в системе.
+ * Содержит коллекцию книг, принадлежащих пользователю.
+ */
+ @Entity
 @Table(name = "users")
 public class User {
 

@@ -2,6 +2,10 @@ package ru.sber.pract.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Сущность, представляющая книгу в системе.
+ * Связана с пользователем через отношение Many-to-One.
+ */
 @Entity
 @Table(name = "books")
 public class Book {
